@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e9">
+  <meta name="description" content="SIXROOM 六号公寓：六位室友，一座持续发生故事的公寓。">
+  <title>SIXROOM · 六号公寓</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="SIXROOM 首页">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span><strong>SIXROOM</strong><small>THE APARTMENT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link active" data-view="home">公寓日常</button>
+        <button class="nav-link" data-view="chat">和她聊天</button>
+        <button class="nav-link" data-view="gallery">私密相册 <span class="nav-dot"></span></button>
+      </nav>
+      <div class="top-actions">
+        <span class="live-pill"><i></i> 公寓正在运转</span>
+        <button class="memory-button" id="memoryButton" aria-label="查看我的记忆"><span class="memory-icon">✳</span><span>我的记忆</span></button>
+        <button class="owner-avatar" id="ownerButton" aria-label="房东菜单">房</button>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE WORLD · 01</div>
+            <h1>欢迎回家，<em>房东。</em></h1>
+            <p class="welcome-copy">你不在的时候，生活也没有暂停。</p>
+          </div>
+          <div class="date-card">
+            <span class="date-label">公寓时间</span>
+            <strong id="clockTime">--:--</strong>
+            <span id="clockDate">正在同步本地时间</span>
+          </div>
+        </div>
+
+        <section class="apartment-banner">
+          <div class="banner-overlay"></div>
+          <div class="banner-content">
+            <span class="banner-kicker">SIXROOM APARTMENT · EST. TODAY</span>
+            <h2>六个人的日常，<br>从你推开门的这一刻开始。</h2>
+            <p>这里有六种性格，六条生活轨迹，以及只属于你们的故事。</p>
+            <button class="primary-button" id="enterChatButton">去看看她们 <span>↗</span></button>
+          </div>
+          <div class="banner-stamp"><span>NO.</span><strong>06</strong><small>ROOMMATES</small></div>
+          <div class="banner-note"><span class="note-dot"></span> 今日已有 <strong id="eventCount">6</strong> 条生活记录</div>
+        </section>
+
+        <div class="section-heading">
+          <div><span class="section-kicker">HAPPENING NOW</span><h2>公寓正在发生</h2></div>
+          <button class="text-button" id="simulateButton">模拟时间推进 <span>↗</span></button>
+        </div>
+        <div class="home-grid">
+          <section class="timeline-panel">
+            <div class="panel-topline"><span>今天 · 公寓动态</span><span class="subtle-label">SHARED WORLD</span></div>
+            <div class="timeline" id="timeline"></div>
+            <div class="timeline-foot"><span class="tiny-pulse"></span> 世界时间会继续向前</div>
+          </section>
+
+          <section class="residents-panel">
+            <div class="panel-topline"><span>住在这里的她们</span><span class="subtle-label">06 RESIDENTS</span></div>
+            <div class="resident-grid" id="residentGrid"></div>
+            <div class="resident-foot">每个人都有自己的生活，也有自己的秘密。</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-chat">
+        <div class="subpage-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE CONVERSATION · 02</div><h1>和她说说话。</h1><p>你们之间的对话，只属于你们。</p></div>
+          <span class="privacy-pill">▣ 私人记忆空间</span>
+        </div>
+        <div class="chat-layout">
+          <aside class="chat-people" id="chatPeople"></aside>
+          <section class="chat-panel">
+            <div class="chat-empty" id="chatEmpty">
+              <div class="empty-orbit">✳</div>
+              <h2>选择一位室友</h2>
+              <p>她可能正在等你，也可能刚好有话想说。</p>
+            </div>
+            <div class="chat-active hidden" id="chatActive">
+              <div class="chat-header" id="chatHeader"></div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+              <form class="chat-compose" id="chatForm">
+                <input id="chatInput" type="text" maxlength="500" placeholder="说点什么……" autocomplete="off" aria-label="发送消息">
+                <button type="submit" class="send-button" aria-label="发送">↑</button>
+              </form>
+              <div class="chat-footnote">演示模式：回复为本地模拟，不会调用真实 AI 服务。</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-gallery">
+        <div class="subpage-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE MOMENTS · 03</div><h1>她留给你的瞬间。</h1><p>有些照片，只想分享给特别的人。</p></div>
+          <span class="privacy-pill">▣ 仅自己可见 · 演示</span>
+        </div>
+        <div class="gallery-note"><span>✳</span><div><strong>专属相册</strong><p>每位住客都有自己的照片和故事。点击卡片体验解锁流程；当前是本地演示，不涉及付款或真实图片生成。</p></div></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>© SIXROOM · A WORLD THAT KEEPS GOING</span>
+      <span>DEMO BUILD 0.1 <i></i> 所有角色均为虚构成年人</span>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="memory-drawer" id="memoryDrawer" aria-label="我的记忆">
+    <div class="drawer-head"><div><span class="section-kicker">YOUR PRIVATE DATA</span><h2>我的记忆</h2></div><button class="icon-button" id="closeDrawer" aria-label="关闭">×</button></div>
+    <div class="memory-explainer">这份演示记忆仅保存在当前浏览器。正式版本需要登录账户、服务端隔离和数据删除能力。</div>
+    <div class="memory-stat-grid"><div><strong id="memoryMessageCount">0</strong><span>条私人消息</span></div><div><strong id="memoryUnlockedCount">0</strong><span>已解锁照片</span></div></div>
+    <h3>你们的关系记录</h3>
+    <div id="relationshipList" class="relationship-list"></div>
+    <button class="danger-button" id="resetDemo">清空本机演示数据</button>
+    <p class="drawer-small">清空操作只会删除当前浏览器的 SIXROOM 演示数据，不会影响其他用户。</p>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
